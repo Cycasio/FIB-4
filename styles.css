@@ -1,0 +1,549 @@
+/* FIB-4 Calculator Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Medical Professional Color Palette */
+    --primary-blue: #0066cc;
+    --primary-dark: #004080;
+    --secondary-blue: #e6f2ff;
+    --text-primary: #1a1a1a;
+    --text-secondary: #666666;
+    --border-color: #d0d0d0;
+    --bg-light: #f8f9fa;
+    --bg-white: #ffffff;
+
+    /* Risk Level Colors */
+    --risk-low: #28a745;
+    --risk-low-bg: #d4edda;
+    --risk-intermediate: #ffc107;
+    --risk-intermediate-bg: #fff3cd;
+    --risk-high: #dc3545;
+    --risk-high-bg: #f8d7da;
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft JhengHei', 'Noto Sans TC', Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    padding: var(--spacing-md);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--bg-white);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: var(--spacing-lg);
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-xs);
+}
+
+header h1 .zh {
+    font-size: 1.5rem;
+    font-weight: 500;
+    display: block;
+    margin-top: var(--spacing-xs);
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* Sections */
+section {
+    padding: var(--spacing-lg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+section:last-of-type {
+    border-bottom: none;
+}
+
+section h2 {
+    color: var(--primary-dark);
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 2px solid var(--primary-blue);
+}
+
+/* Calculator Section */
+.calculator-section {
+    background: var(--bg-light);
+}
+
+.input-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.input-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-field label {
+    font-weight: 600;
+    margin-bottom: var(--spacing-xs);
+    color: var(--text-primary);
+}
+
+.input-field input {
+    padding: var(--spacing-sm);
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.input-field input:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+}
+
+.input-field small {
+    margin-top: var(--spacing-xs);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* Buttons */
+.calculate-btn,
+.reset-btn {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-right: var(--spacing-sm);
+}
+
+.calculate-btn {
+    background: var(--primary-blue);
+    color: white;
+}
+
+.calculate-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+}
+
+.reset-btn {
+    background: var(--text-secondary);
+    color: white;
+}
+
+.reset-btn:hover {
+    background: #555555;
+}
+
+/* Result Section */
+.result-section {
+    background: var(--secondary-blue);
+}
+
+.result-section.hidden {
+    display: none;
+}
+
+.result-box {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--spacing-md);
+    background: var(--bg-white);
+    padding: var(--spacing-lg);
+    border-radius: 8px;
+    margin-bottom: var(--spacing-md);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.fib4-score {
+    text-align: center;
+    padding: var(--spacing-md);
+    border-right: 2px solid var(--border-color);
+}
+
+.fib4-score h3 {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.score-value {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+.interpretation h3 {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.risk-level {
+    font-size: 1.5rem;
+    font-weight: 700;
+    padding: var(--spacing-sm);
+    border-radius: 6px;
+    margin-bottom: var(--spacing-sm);
+}
+
+.risk-level.low {
+    color: var(--risk-low);
+    background: var(--risk-low-bg);
+}
+
+.risk-level.intermediate {
+    color: #856404;
+    background: var(--risk-intermediate-bg);
+}
+
+.risk-level.high {
+    color: var(--risk-high);
+    background: var(--risk-high-bg);
+}
+
+.risk-description {
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+/* Cutoff Points */
+.cutoff-points,
+.recommendation {
+    background: var(--bg-white);
+    padding: var(--spacing-lg);
+    border-radius: 8px;
+    margin-bottom: var(--spacing-md);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.cutoff-points h3,
+.recommendation h3 {
+    font-size: 1.1rem;
+    color: var(--primary-dark);
+    margin-bottom: var(--spacing-sm);
+}
+
+.cutoff-display p {
+    margin-bottom: var(--spacing-xs);
+    font-size: 1rem;
+}
+
+.cutoff-value {
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.cutoff-value.low {
+    color: var(--risk-low);
+    background: var(--risk-low-bg);
+}
+
+.cutoff-value.intermediate {
+    color: #856404;
+    background: var(--risk-intermediate-bg);
+}
+
+.cutoff-value.high {
+    color: var(--risk-high);
+    background: var(--risk-high-bg);
+}
+
+.clinical-rec {
+    line-height: 1.8;
+}
+
+.clinical-rec strong {
+    color: var(--primary-dark);
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-md);
+}
+
+.tab-btn {
+    flex: 1;
+    min-width: 150px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--bg-light);
+    border: 2px solid var(--border-color);
+    border-radius: 6px 6px 0 0;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+.tab-btn:hover {
+    background: var(--secondary-blue);
+}
+
+.tab-btn.active {
+    background: var(--primary-blue);
+    color: white;
+    border-color: var(--primary-blue);
+}
+
+.tab-btn small {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 400;
+    margin-top: 2px;
+}
+
+.tab-content {
+    background: var(--bg-white);
+    border: 2px solid var(--border-color);
+    border-radius: 0 0 8px 8px;
+    padding: var(--spacing-lg);
+}
+
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+.tab-panel h3 {
+    color: var(--primary-dark);
+    margin-bottom: var(--spacing-md);
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+/* Flowchart styles */
+.flowchart-container {
+    overflow-x: auto;
+    padding: var(--spacing-md);
+}
+
+/* Formula Section */
+.formula-box {
+    background: var(--secondary-blue);
+    padding: var(--spacing-lg);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.formula {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    font-family: 'Courier New', monospace;
+    margin-bottom: var(--spacing-sm);
+}
+
+.formula-note {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+/* References Section */
+.references {
+    background: var(--bg-light);
+    padding: var(--spacing-md);
+    border-radius: 8px;
+}
+
+.references ol {
+    margin-left: var(--spacing-lg);
+}
+
+.references li {
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.8;
+}
+
+.references a {
+    color: var(--primary-blue);
+    text-decoration: none;
+}
+
+.references a:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+footer {
+    background: var(--bg-light);
+    padding: var(--spacing-lg);
+    text-align: center;
+    border-top: 2px solid var(--border-color);
+}
+
+footer p {
+    margin-bottom: var(--spacing-xs);
+}
+
+.disclaimer-text {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto var(--spacing-sm);
+}
+
+.footer-note {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* SVG Flowchart Styles */
+svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.flowchart-box {
+    fill: white;
+    stroke: var(--primary-blue);
+    stroke-width: 2;
+}
+
+.flowchart-box.start {
+    fill: var(--primary-blue);
+}
+
+.flowchart-box.decision {
+    fill: var(--risk-intermediate-bg);
+}
+
+.flowchart-box.action {
+    fill: var(--secondary-blue);
+}
+
+.flowchart-box.end-low {
+    fill: var(--risk-low-bg);
+    stroke: var(--risk-low);
+}
+
+.flowchart-box.end-intermediate {
+    fill: var(--risk-intermediate-bg);
+    stroke: #856404;
+}
+
+.flowchart-box.end-high {
+    fill: var(--risk-high-bg);
+    stroke: var(--risk-high);
+}
+
+.flowchart-text {
+    fill: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+    font-size: 14px;
+    text-anchor: middle;
+}
+
+.flowchart-text.start {
+    fill: white;
+    font-weight: 600;
+}
+
+.flowchart-text.small {
+    font-size: 12px;
+}
+
+.flowchart-arrow {
+    stroke: var(--primary-dark);
+    stroke-width: 2;
+    fill: none;
+    marker-end: url(#arrowhead);
+}
+
+.flowchart-label {
+    fill: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: var(--spacing-xs);
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    header h1 .zh {
+        font-size: 1.2rem;
+    }
+
+    .result-box {
+        grid-template-columns: 1fr;
+    }
+
+    .fib4-score {
+        border-right: none;
+        border-bottom: 2px solid var(--border-color);
+    }
+
+    .tabs {
+        flex-direction: column;
+    }
+
+    .tab-btn {
+        min-width: 100%;
+    }
+
+    .calculate-btn,
+    .reset-btn {
+        width: 100%;
+        margin-bottom: var(--spacing-xs);
+    }
+}
+
+@media (max-width: 480px) {
+    .input-group {
+        grid-template-columns: 1fr;
+    }
+
+    .score-value {
+        font-size: 2.5rem;
+    }
+}

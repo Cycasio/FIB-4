@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIB-4 Calculator | FIB-4 纖維化指數計算機</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>FIB-4 Calculator<br><span class="zh">FIB-4 纖維化指數計算機</span></h1>
+            <p class="subtitle">Liver Fibrosis Assessment Tool | 肝臟纖維化評估工具</p>
+        </header>
+
+        <!-- Calculator Section -->
+        <section class="calculator-section">
+            <h2>Calculator | 計算器</h2>
+            <div class="input-group">
+                <div class="input-field">
+                    <label for="age">Age (years) | 年齡（歲）</label>
+                    <input type="number" id="age" min="1" max="120" placeholder="例如: 55">
+                </div>
+                <div class="input-field">
+                    <label for="ast">AST (GOT) (U/L)</label>
+                    <input type="number" id="ast" min="1" placeholder="例如: 45">
+                </div>
+                <div class="input-field">
+                    <label for="alt">ALT (GPT) (U/L)</label>
+                    <input type="number" id="alt" min="1" placeholder="例如: 38">
+                </div>
+                <div class="input-field">
+                    <label for="platelet">Platelet Count | 血小板計數 (×10⁹/L)</label>
+                    <input type="number" id="platelet" min="1" placeholder="例如: 180">
+                    <small>or ×1000/μL | 或 ×1000/μL</small>
+                </div>
+            </div>
+            <button id="calculateBtn" class="calculate-btn">Calculate | 計算</button>
+            <button id="resetBtn" class="reset-btn">Reset | 重置</button>
+        </section>
+
+        <!-- Result Section -->
+        <section id="resultSection" class="result-section hidden">
+            <h2>Result | 結果</h2>
+            <div class="result-box">
+                <div class="fib4-score">
+                    <h3>FIB-4 Score | FIB-4 分數</h3>
+                    <div id="fib4Value" class="score-value">-</div>
+                </div>
+                <div class="interpretation">
+                    <h3>Interpretation | 解讀</h3>
+                    <div id="riskLevel" class="risk-level">-</div>
+                    <div id="riskDescription" class="risk-description">-</div>
+                </div>
+            </div>
+            <div class="cutoff-points">
+                <h3>Age-Specific Cutoff Points | 年齡特定切點</h3>
+                <div id="cutoffInfo" class="cutoff-info">-</div>
+            </div>
+            <div class="recommendation">
+                <h3>Clinical Recommendation | 臨床建議</h3>
+                <div id="clinicalRec" class="clinical-rec">-</div>
+            </div>
+        </section>
+
+        <!-- Flowcharts Section -->
+        <section class="flowcharts-section">
+            <h2>Clinical Flowcharts | 臨床流程圖</h2>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="screening">BC肝篩檢<br><small>HBV/HCV Screening</small></button>
+                <button class="tab-btn" data-tab="hbv">B肝追蹤<br><small>HBV Follow-up</small></button>
+                <button class="tab-btn" data-tab="hcv">C肝追蹤<br><small>HCV Follow-up</small></button>
+                <button class="tab-btn" data-tab="masld">MASLD</button>
+                <button class="tab-btn" data-tab="ald">ALD</button>
+            </div>
+
+            <div class="tab-content">
+                <!-- Taiwan HBV/HCV Screening Flowchart -->
+                <div id="screening" class="tab-panel active">
+                    <h3>Taiwan National Hepatitis B & C Screening Program<br>台灣BC型肝炎篩檢計畫</h3>
+                    <div id="screeningFlowchart"></div>
+                </div>
+
+                <!-- HBV Follow-up Flowchart -->
+                <div id="hbv" class="tab-panel">
+                    <h3>Chronic Hepatitis B Follow-up & Treatment<br>慢性B型肝炎追蹤與治療</h3>
+                    <div id="hbvFlowchart"></div>
+                </div>
+
+                <!-- HCV Follow-up Flowchart -->
+                <div id="hcv" class="tab-panel">
+                    <h3>Chronic Hepatitis C Follow-up & Treatment<br>慢性C型肝炎追蹤與治療</h3>
+                    <div id="hcvFlowchart"></div>
+                </div>
+
+                <!-- MASLD Flowchart -->
+                <div id="masld" class="tab-panel">
+                    <h3>MASLD/NAFLD Assessment & Management<br>代謝功能障礙相關脂肪性肝病評估與處置</h3>
+                    <div id="masldFlowchart"></div>
+                </div>
+
+                <!-- ALD Flowchart -->
+                <div id="ald" class="tab-panel">
+                    <h3>Alcoholic Liver Disease Assessment<br>酒精性肝病評估</h3>
+                    <div id="aldFlowchart"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formula Section -->
+        <section class="formula-section">
+            <h2>Formula | 計算公式</h2>
+            <div class="formula-box">
+                <p class="formula">FIB-4 = (Age × AST) / (Platelet Count × √ALT)</p>
+                <p class="formula-note">Where | 其中: Platelet count in ×10⁹/L | 血小板計數單位為 ×10⁹/L</p>
+            </div>
+        </section>
+
+        <!-- References Section -->
+        <section class="references-section">
+            <h2>References | 參考文獻</h2>
+            <div class="references">
+                <ol>
+                    <li>Sterling RK, et al. Development of a simple noninvasive index to predict significant fibrosis in patients with HIV/HCV coinfection. <em>Hepatology</em>. 2006;43(6):1317-25.</li>
+                    <li>AASLD Practice Guidelines. Noninvasive Liver Disease Assessment (2024). <a href="https://www.aasld.org/practice-guidelines/noninvasive-liver-disease-assessment" target="_blank">Link</a></li>
+                    <li>EASL Clinical Practice Guidelines: Non-invasive liver tests for evaluation of liver disease severity and prognosis - 2021 update. <em>J Hepatol</em>. 2021;75(3):659-689.</li>
+                    <li>European Association for the Study of the Liver (EASL), European Association for the Study of Diabetes (EASD), European Association for the Study of Obesity (EASO). EASL-EASD-EASO Clinical Practice Guidelines on the management of metabolic dysfunction-associated steatotic liver disease (MASLD). <em>J Hepatol</em>. 2024;81(3):492-542.</li>
+                    <li>World Health Organization. Guidelines for the prevention, diagnosis, care and treatment for people with chronic hepatitis B infection. March 2024.</li>
+                    <li>國民健康署. 成人預防保健BC型肝炎篩檢. <a href="https://www.hpa.gov.tw/" target="_blank">Link</a></li>
+                    <li>Shah AG, et al. Comparison of noninvasive markers of fibrosis in patients with nonalcoholic fatty liver disease. <em>Clin Gastroenterol Hepatol</em>. 2009;7(10):1104-12.</li>
+                    <li>Seto WK, et al. A new model using routinely available clinical parameters to predict significant liver fibrosis in chronic hepatitis B. <em>PLoS One</em>. 2011;6(8):e23077.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>⚠️ Disclaimer | 免責聲明</p>
+            <p class="disclaimer-text">
+                This calculator is for educational and clinical reference purposes only. Clinical decisions should be made based on comprehensive patient assessment and clinical judgment.
+                本計算器僅供教育與臨床參考使用，臨床決策應基於完整的病人評估與臨床判斷。
+            </p>
+            <p class="footer-note">Designed for Taiwan healthcare professionals | 為台灣醫療人員設計</p>
+        </footer>
+    </div>
+
+    <script src="flowcharts.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
